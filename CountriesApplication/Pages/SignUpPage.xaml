@@ -1,0 +1,25 @@
+﻿<Page x:Class="CountriesApplication.Pages.SignUpPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Sign Up" FontFamily="/Fonts/#Lora">
+
+    <Grid>
+        <Image Source="\Pictures\SignUpPageBackround.jpg" Stretch="UniformToFill"/>
+        <Grid Background="#66000000"/>
+
+        <Canvas>
+            <Button Content="BACK TO HOMESCREEN" Click="BackToHome_Click" Foreground="White" Background="Transparent" BorderThickness="0" FontWeight="SemiBold" Canvas.Left="96" FontFamily="/Fonts/#Lora" Canvas.Top="64" Cursor="Hand"/>
+            <Button Content="LOGIN" Click="LogIn_Click" FontFamily="/Fonts/#Lora" Foreground="White" Background="Transparent" BorderThickness="0" FontWeight="SemiBold" Canvas.Left="1800" Canvas.Top="51" Cursor="Hand" Height="29" Width="80"/>
+
+            <TextBox x:Name="UsernameTextBox" Width="280" Height="32" Canvas.Left="616" Canvas.Top="214" Background="Gray"/>
+            <PasswordBox x:Name="PasswordBox" Width="280" Height="32" Canvas.Left="910" Canvas.Top="424" Background="Gray"/>
+            <TextBox x:Name="EmailTextBox" Width="280" Height="32" Canvas.Left="1087" Canvas.Top="596" Background="Gray"/>
+            <DatePicker x:Name="DobPicker" Width="280" Height="32" Canvas.Left="1276" Canvas.Top="809"/>
+
+            <Button Content="SIGN UP" Width="280" Height="38" Canvas.Left="820" Canvas.Top="940" FontFamily="/Fonts/#Lora" FontWeight="Bold" Background="Gray" Click="SignUp_Click"/>
+
+            <Button Content="AUTO FILL" Width="100" Height="30" Canvas.Left="1120" Canvas.Top="944" 
+                    Background="DarkGray" Foreground="White" Click="AutoFill_Click"/>
+        </Canvas>
+    </Grid>
+</Page>

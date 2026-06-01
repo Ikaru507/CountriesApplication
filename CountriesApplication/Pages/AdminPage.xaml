@@ -1,0 +1,130 @@
+﻿<Page x:Class="CountriesApplication.AdminPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="AdminPage" FontFamily="/Fonts/#Lora">
+
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="\Pictures\jungle backround.jpg" 
+                        Stretch="UniformToFill"/>
+        </Grid.Background>
+
+        <Border Background="#77000000"/>
+
+        <Grid Margin="30">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" CornerRadius="20" Padding="20" Margin="0,0,20,0" Background="#88000000">
+                <StackPanel>
+                    <TextBlock FontFamily="/Fonts/#Lora" Text="ADMIN" Foreground="#00D4FF" FontSize="36" FontWeight="Light" HorizontalAlignment="Center"/>
+                    <TextBlock FontFamily="/Fonts/#Lora" Text="PANEL" Foreground="White" FontSize="14" HorizontalAlignment="Center" Margin="0,0,0,40" Opacity="0.5"/>
+
+                    <TextBlock FontFamily="/Fonts/#Lora" Text="SELECT TABLE:" Foreground="#AAAAAA" Margin="5,0,0,5" FontSize="11" FontWeight="SemiBold"/>
+
+                    <!--//combobox זה שילוב של textbox וlistbox זה חוסך מקום ובמקום לפתוח את הרשימה אוטומטית זה נותן למשתמש אופציה לפתוח את הרשימה-->
+                    <ComboBox FontFamily="/Fonts/#Lora" x:Name="cbTableSelector" SelectionChanged="cbTableSelector_SelectionChanged" Height="35" Margin="0,0,0,30" Background="#33FFFFFF" Foreground="Black">
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="Countries"/> 
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="Continents"/>
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="Languages"/>
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="Weather"/>
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="UserDetails"/>
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="UserProfile"/>
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="Category"/>
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="Attractions"/>
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="Languages_Countries"/>
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="Weather_Countries"/>
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="Trips"/>
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="TripActivities"/>
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="VisitedCountries"/>
+                    </ComboBox>
+
+                    <Button FontFamily="/Fonts/#Lora" Content="➕ ADD" Click="Add_Click" Height="45" Margin="0,0,0,10" 
+                            Background="#3328A745" Foreground="#28A745" FontWeight="Bold" FontSize="14" BorderBrush="#28A745" BorderThickness="1">
+                        <!--//ארגז כלים אישי לכפתור-->
+                        <Button.Resources>  
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="10"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+
+                    <Button FontFamily="/Fonts/#Lora" Content="✏️ EDIT" Click="Edit_Click" Height="45" Margin="0,0,0,10" 
+                            Background="#3300D4FF" Foreground="#00D4FF" FontWeight="Bold" FontSize="14" BorderBrush="#00D4FF" BorderThickness="1">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="10"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+
+                    <Button FontFamily="/Fonts/#Lora" Content="🗑️ DELETE" Click="Delete_Click" Height="45" Margin="0,0,0,10" 
+                            Background="#33DC3545" Foreground="#FF4B5A" FontWeight="Bold" FontSize="14" BorderBrush="#DC3545" BorderThickness="1">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="10"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+
+                    <Button FontFamily="/Fonts/#Lora" Content="🔄 REFRESH" Click="View_Click" Height="45" Margin="0,0,0,40" 
+                            Background="#33FFFFFF" Foreground="White" FontWeight="Bold" FontSize="14" BorderBrush="White" BorderThickness="1">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="10"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+
+                    <Separator Background="#33FFFFFF" Margin="0,0,0,25"/>
+
+                    <TextBlock FontFamily="/Fonts/#Lora" Text="NAVIGATION:" Foreground="#AAAAAA" Margin="5,0,0,5" FontSize="11" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="cbNavigation" Width="200" SelectionChanged="Navigate_SelectionChanged" Background="#33FFFFFF" Foreground="White">
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="Landing Page"/>
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="Home Page"/>
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="Trip Planner"/>
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="Profile Page"/>
+                        <ComboBoxItem FontFamily="/Fonts/#Lora" Content="My List Page"/>
+                    </ComboBox>
+
+                    <Button FontFamily="/Fonts/#Lora" Content="GO ➔" Click="Navigate_Click" Height="40" Background="#55FFFFFF" Foreground="White" FontWeight="Bold" BorderThickness="0">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="10"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" CornerRadius="20" Background="#77000000" Padding="20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock FontFamily="/Fonts/#Lora" x:Name="txtTableTitle" Text="DATA OVERVIEW" Foreground="White" FontSize="20" FontWeight="Light" Margin="5,0,0,15"/>
+
+                    <DataGrid FontFamily="/Fonts/#Lora" x:Name="dgAdmin" Grid.Row="1" AutoGenerateColumns="True" 
+                              Background="Transparent" RowBackground="Transparent" AlternatingRowBackground="#11FFFFFF"
+                              Foreground="White" HeadersVisibility="Column" 
+                              CanUserAddRows="False" SelectionMode="Single" FontSize="14" 
+                              BorderThickness="0" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#33FFFFFF">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="FontFamily" Value="/Fonts/#Lora"/>
+                                <Setter Property="Background" Value="#33FFFFFF"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Padding" Value="10"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

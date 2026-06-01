@@ -1,0 +1,81 @@
+﻿<Page x:Class="CountriesApplication.Pages.HomePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="HomePage">
+
+    <Grid>
+
+        <Grid.Background>
+            <ImageBrush ImageSource="\Pictures\HomePageBackround.jpg"
+                        Stretch="UniformToFill"/>
+        </Grid.Background>
+
+        <Rectangle Fill="#22000000"/>
+
+        <!--//ה-Canvasיהוא כמו לוח ריק שמאפשר לך להציב כל דבר בדיוק בנקודה המדויקת שאני בוחר בלי שהמחשב יזיז או יסדר אותו בשבילך-->
+        <Canvas>
+
+            <Button Content="Profile"
+                    Width="180"
+                    Height="55"
+                    FontSize="35"
+                    FontFamily="/Fonts/#Lora"
+                    Background="Transparent"
+                    Foreground="White"
+                    Canvas.Left="30"
+                    Canvas.Top="30"
+                    BorderThickness="0"
+                    Click="Profile_Click" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+
+            <Button Content="Explore"
+                    Width="160"
+                    Height="55"
+                    FontSize="35"
+                    FontFamily="/Fonts/#Lora"
+                    Background="Transparent"
+                    Foreground="White"
+                    Canvas.Left="1430"
+                    Canvas.Top="212"
+                    BorderThickness="0"
+                    Click="Explore_Click" RenderTransformOrigin="0.8,1.13" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+
+            <Button Content="My List"
+                    Width="180"
+                    Height="55"
+                    FontSize="35"
+                    FontFamily="/Fonts/#Lora"
+                    Background="Transparent"
+                    Foreground="White"
+                    Canvas.Left="1500"
+                    Canvas.Top="496"
+                    BorderThickness="0"
+                    Click="MyList_Click" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+
+            <Button Content="World Map"
+                    Width="250"
+                    Height="55"
+                    FontSize="35"
+                    FontFamily="/Fonts/#Lora"
+                    Background="Transparent"
+                    Foreground="White"
+                    Canvas.Left="1410"
+                    Canvas.Top="764"
+                    BorderThickness="0"
+                    Click="WorldMap_Click" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+            <Button Content="Settings"
+                    Width="180"
+                    Height="55"
+                    FontSize="35"
+                    FontFamily="/Fonts/#Lora"
+                    Background="Transparent"
+                    Foreground="White"
+                    Canvas.Left="1644"
+                    Canvas.Top="30"
+                    BorderThickness="0"
+                    Click="Settings_Click" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+
+        </Canvas>
+
+    </Grid>
+</Page>

@@ -1,0 +1,71 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Fonts\Aladin-Regular.ttf" />
+    <None Remove="Fonts\Caveat-VariableFont_wght.ttf" />
+    <None Remove="Fonts\DynaPuff-VariableFont_wdth,wght.ttf" />
+    <None Remove="Fonts\IndieFlower-Regular.ttf" />
+    <None Remove="Fonts\Lora-VariableFont_wght.ttf" />
+    <None Remove="Fonts\Merriweather-VariableFont_opsz,wdth,wght.ttf" />
+    <None Remove="Fonts\RobotoCondensed-VariableFont_wght.ttf" />
+    <None Remove="Pictures\ExplorePageBackround.jpg" />
+    <None Remove="Pictures\HomePageBackround.jpg" />
+    <None Remove="Pictures\jungle backround.jpg" />
+    <None Remove="Pictures\LandingPageBackround.jpg" />
+    <None Remove="Pictures\LogInBackround.jpg" />
+    <None Remove="Pictures\MyListBackround.jpg" />
+    <None Remove="Pictures\ProfilePageBackround.jpg" />
+    <None Remove="Pictures\SettingsPageBackround.jpg" />
+    <None Remove="Pictures\SignUpPageBackround.jpg" />
+    <None Remove="Pictures\WorldMapPageBackround.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="GMap.NET.WinPresentation" Version="2.1.7" />
+    <PackageReference Include="LiveCharts" Version="0.9.7" />
+    <PackageReference Include="LiveCharts.Core" Version="0.9.8" />
+    <PackageReference Include="LiveCharts.Wpf" Version="0.9.7" />
+    <PackageReference Include="LiveCharts.Wpf.NetCore3" Version="0.9.8" />
+    <PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.0.2" />
+    <PackageReference Include="MaterialDesignThemes" Version="5.3.2" />
+    <PackageReference Include="System.Data.OleDb" Version="10.0.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Model">
+      <HintPath>..\..\..\CountriesFinalProject-master\CountriesFinalProject-master\Interface\bin\Debug\net9.0\Model.dll</HintPath>
+    </Reference>
+    <Reference Include="Service">
+      <HintPath>..\..\..\CountriesFinalProject-master\CountriesFinalProject-master\Interface\bin\Debug\net9.0\Service.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Fonts\Aladin-Regular.ttf" />
+    <Resource Include="Fonts\Caveat-VariableFont_wght.ttf" />
+    <Resource Include="Fonts\DynaPuff-VariableFont_wdth,wght.ttf" />
+    <Resource Include="Fonts\IndieFlower-Regular.ttf" />
+    <Resource Include="Fonts\Lora-VariableFont_wght.ttf" />
+    <Resource Include="Fonts\Merriweather-VariableFont_opsz,wdth,wght.ttf" />
+    <Resource Include="Fonts\RobotoCondensed-VariableFont_wght.ttf" />
+    <Resource Include="Pictures\ExplorePageBackround.jpg" />
+    <Resource Include="Pictures\HomePageBackround.jpg" />
+    <Resource Include="Pictures\jungle backround.jpg" />
+    <Resource Include="Pictures\LandingPageBackround.jpg" />
+    <Resource Include="Pictures\LogInBackround.jpg" />
+    <Resource Include="Pictures\MyListBackround.jpg" />
+    <Resource Include="Pictures\ProfilePageBackround.jpg" />
+    <Resource Include="Pictures\SettingsPageBackround.jpg" />
+    <Resource Include="Pictures\SignUpPageBackround.jpg" />
+    <Resource Include="Pictures\WorldMapPageBackround.jpg" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,110 @@
+﻿<Page x:Class="CountriesApplication.Pages.LandingPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+        <Grid.Background>
+            <!--//זה כלי שצובע אזור במעבר צבעים הדרגתי במקום בצבע אחד אחיד-->
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1"> 
+                <GradientStop Color="#001F3F" Offset="0.0"/>
+                <GradientStop Color="#2E4A3E" Offset="1.0"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Image Stretch="Fill" 
+
+           Source="\Pictures\LandingPageBackround.jpg"/>
+
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+
+            <TextBlock Text="Welcome to TerraMap"
+                   Foreground="#F0F0F0"
+                   FontSize="64"
+                   FontWeight="ExtraBold"
+                   FontFamily="/Fonts/#Lora"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,10"/>
+
+            <TextBlock Text="What would you like to do?"
+                   Foreground="#A0C49D"
+                   FontSize="24"
+                   
+                   FontFamily="/Fonts/#Lora"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,50"/>
+
+            <Button Content="Log In"
+                Width="220"
+                Height="60"
+                FontSize="22"
+                FontFamily="/Fonts/#Lora"
+                Margin="0,10,0,10"
+                Background="#C4D7B2" 
+                Foreground="#1A3C40"
+                BorderThickness="0"
+                    
+                Cursor="Hand"
+                Click="LogIn_Click">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="30"/>
+                    </Style>
+                </Button.Resources>
+                <!--אלו מגדירים שהכפתור יכול להשתנות בגודלו-->
+                <Button.RenderTransform>
+                    <ScaleTransform x:Name="loginScale" ScaleX="1" ScaleY="1"/>
+                </Button.RenderTransform>
+                <!--זה אומר שהשינוי בגודל יקרה מהמרכז של הכפתור החוצה, ולא מאחת הפינות.-->
+                <Button.RenderTransformOrigin>0.5,0.5</Button.RenderTransformOrigin>
+
+                <!--זה ה"טריגר" (הדק) שמאזין לפעולה כלשהי – במקרה הזה, ללחיצה על הכפתור-->
+                <Button.Triggers>
+                    <!--ברגע שמישהו לוחץ, ה-Storyboard מפעיל את האנימציה שכתובה בתוכו.-->
+                    <EventTrigger RoutedEvent="Button.Click">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <!--זהו המנוע שמשנה את הערכים של ScaleX ו-ScaleY (הרוחב והגובה) לאורך זמן, מה שגורם לכפתור להיראות כאילו הוא גדל או נמתח לרגע בזמן הלחיצה.-->
+                                <DoubleAnimation Storyboard.TargetName="loginScale" Storyboard.TargetProperty="ScaleX" To="0.95" Duration="0:0:0.1" AutoReverse="True"/>
+                                <DoubleAnimation Storyboard.TargetName="loginScale" Storyboard.TargetProperty="ScaleY" To="0.95" Duration="0:0:0.1" AutoReverse="True"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Button.Triggers>
+            </Button>
+
+            <Button Content="Sign Up"
+                Width="220"
+                Height="60"
+                FontSize="22"
+                FontFamily="/Fonts/#Lora"
+                Margin="0,10,0,10"
+                Background="Transparent"
+                Foreground="#F0F0F0"
+                BorderBrush="#C4D7B2"
+                BorderThickness="2"
+                Cursor="Hand"
+                Click="SignUp_Click">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="30"/>
+                    </Style>
+                </Button.Resources>
+                <Button.RenderTransform>
+                    <ScaleTransform x:Name="signupScale" ScaleX="1" ScaleY="1"/>
+                </Button.RenderTransform>
+                <Button.RenderTransformOrigin>0.5,0.5</Button.RenderTransformOrigin>
+                <Button.Triggers>
+                    <EventTrigger RoutedEvent="Button.Click">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="signupScale" Storyboard.TargetProperty="ScaleX" To="0.95" Duration="0:0:0.1" AutoReverse="True"/>
+                                <DoubleAnimation Storyboard.TargetName="signupScale" Storyboard.TargetProperty="ScaleY" To="0.95" Duration="0:0:0.1" AutoReverse="True"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Button.Triggers>
+            </Button>
+
+        </StackPanel>
+    </Grid>
+</Page> 

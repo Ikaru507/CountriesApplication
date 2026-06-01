@@ -1,0 +1,39 @@
+﻿<Window x:Class="CountriesApplication.Windows.AddActivitiesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Add Activities" Height="650" Width="450" Background="#1A1A1A" WindowStartupLocation="CenterScreen">
+    <Border Padding="30" Background="#22FFFFFF" CornerRadius="20" Margin="15">
+        <StackPanel>
+            <TextBlock FontFamily="/Fonts/#Lora" x:Name="lblTripTitle" Foreground="#00D4FF" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,25"/>
+
+            <TextBlock  Text="Select Attraction (in this country):" Foreground="White" FontFamily="/Fonts/#Lora" Margin="0,5"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ComboBox FontFamily="/Fonts/#Lora" x:Name="cbAttractions" Height="35" DisplayMemberPath="AttractionName" Margin="0,0,10,0"/>
+                <Button FontFamily="/Fonts/#Lora" Grid.Column="1" Content="+ NEW" Width="60" Height="35" Background="#44FFFFFF" Foreground="White" Click="ShowNewAttraction_Click"/>
+            </Grid>
+
+            <Border x:Name="NewAttractionPanel" Visibility="Collapsed" Background="#33000000" CornerRadius="10" Padding="15" Margin="0,15">
+                <StackPanel>
+                    <TextBlock Text="CREATE NEW ATTRACTION" Foreground="#00D4FF" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <TextBox x:Name="txtNewAttractionName" Height="30" Margin="0,5" Text="Attraction Name..." Foreground="White" Background="#22FFFFFF"/>
+                    <TextBox x:Name="txtNewAttractionDesc" Height="30" Margin="0,5" Text="Description..." Foreground="White" Background="#22FFFFFF"/>
+                    <ComboBox x:Name="cbCategories" Height="30" Margin="0,5" DisplayMemberPath="CategoryName"/>
+                    <Button Content="SAVE ATTRACTION TO DB" Height="35" Background="#00D4FF" FontWeight="Bold" Margin="0,10,0,0" Click="SaveNewAttraction_Click"/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock FontFamily="/Fonts/#Lora" Text="Activity Date:" Foreground="White" Margin="0,20,0,5"/>
+            <DatePicker FontFamily="/Fonts/#Lora" x:Name="dpActivityDate" Height="35"/>
+
+            <TextBlock FontFamily="/Fonts/#Lora" Text="Comments / Notes:" Foreground="White" Margin="0,15,0,5"/>
+            <TextBox FontFamily="/Fonts/#Lora" x:Name="txtComments" Height="80" Background="#33000000" Foreground="White" TextWrapping="Wrap" VerticalContentAlignment="Top" Padding="8"/>
+
+            <Button FontFamily="/Fonts/#Lora" Content="ADD ACTIVITY TO TRIP" Background="#00D4FF" FontWeight="Bold" Height="45" Margin="0,30,0,0" Click="AddActivity_Click"/>
+            <Button FontFamily="/Fonts/#Lora" Content="FINISH" Background="Transparent" Foreground="#00D4FF" Height="35" Margin="0,10,0,0" Click="Finish_Click"/>
+        </StackPanel>
+    </Border>
+</Window>

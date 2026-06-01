@@ -1,0 +1,137 @@
+﻿<Page x:Class="CountriesApplication.Pages.WorldMapPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="WorldMapPage" FontFamily="/Fonts/#Lora">
+
+    <Page.Resources>
+        <Style x:Key="NavButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="38"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Background" Value="#AA000000"/>
+            <Setter Property="Foreground" Value="#00D4FF"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderBrush" Value="#00D4FF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Style.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="19"/>
+                </Style>
+            </Style.Resources>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="\Pictures\WorldMapPageBackround.jpg" Stretch="UniformToFill"/>
+        </Grid.Background>
+
+        <Border Background="#BB000000"/>
+
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+
+            <TextBlock Text="WORLD MAP" Foreground="#00D4FF" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+            <TextBlock Text="Search a country to explore its map and details" Foreground="White" FontSize="16" Opacity="0.8" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+
+            <Border Background="#22FFFFFF" CornerRadius="15" Padding="25" BorderBrush="#44FFFFFF" BorderThickness="1">
+                <StackPanel>
+
+                    <Grid Margin="0,0,0,20" Width="600">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox x:Name="txtCountrySearch" FontFamily="/Fonts/#Lora" Height="45" FontSize="18" Padding="10,8" 
+                                 Background="#33000000" Foreground="White" BorderBrush="#88FFFFFF" BorderThickness="1"
+                                 VerticalContentAlignment="Center" Margin="0,0,10,0">
+                            <TextBox.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="8"/>
+                                </Style>
+                            </TextBox.Resources>
+                        </TextBox>
+
+                        <Button Grid.Column="1" Content="🔍 SEARCH" Click="SearchMap_Click" Width="120" Height="45" 
+                                Background="#00D4FF" Foreground="Black" FontWeight="Bold" FontSize="14" BorderThickness="0">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="8"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </Grid>
+
+                    <Grid x:Name="ResultsGrid" Visibility="Collapsed">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="300"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border x:Name="MapContainer" Grid.Column="0" CornerRadius="15" BorderBrush="#00D4FF" 
+                                BorderThickness="2" Height="400" Width="600" Background="Black" ClipToBounds="True">
+                            <Grid>
+                                <Image x:Name="imgMap" Stretch="UniformToFill" />
+
+                                <Grid HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="15">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="42"/>
+                                        <ColumnDefinition Width="42"/>
+                                        <ColumnDefinition Width="42"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Button Grid.Row="0" Grid.Column="1" Content="▲" Click="MoveUp_Click" Style="{StaticResource NavButtonStyle}"/>
+                                    <Button Grid.Row="1" Grid.Column="0" Content="◄" Click="MoveLeft_Click" Style="{StaticResource NavButtonStyle}"/>
+                                    <Button Grid.Row="1" Grid.Column="2" Content="►" Click="MoveRight_Click" Style="{StaticResource NavButtonStyle}"/>
+                                    <Button Grid.Row="2" Grid.Column="1" Content="▼" Click="MoveDown_Click" Style="{StaticResource NavButtonStyle}"/>
+                                </Grid>
+
+                                <!--StaticResource זה סגנון עיצוב מובנה שכאשר קוראים לו כל כפתורי הניווט באפליקציה שלי ייראו בדיוק אותו דבר בלי שאצטרך להעתיק את הקוד שלהם שוב ושוב-->
+                                <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="15">
+                                    <Button Content="➕" Click="ZoomIn_Click" Style="{StaticResource NavButtonStyle}" Margin="0,0,0,8"/>
+                                    <Button Content="➖" Click="ZoomOut_Click" Style="{StaticResource NavButtonStyle}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Column="1" Margin="20,0,0,0" CornerRadius="15" Background="#55000000" BorderBrush="#88FFFFFF" BorderThickness="1" Padding="20">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="lblCountryTitle" Text="COUNTRY" Foreground="#00D4FF" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,25" TextWrapping="Wrap" TextAlignment="Center"/>
+
+                                <StackPanel Margin="0,0,0,15">
+                                    <TextBlock Text="🌍 Continent" Foreground="#AAAAAA" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="lblContinent" Text="..." Foreground="White" FontSize="18" FontWeight="Medium" Margin="0,2,0,0"/>
+                                </StackPanel>
+
+                                <StackPanel Margin="0,0,0,15">
+                                    <TextBlock Text="⛅ Weather" Foreground="#AAAAAA" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="lblWeather" Text="..." Foreground="White" FontSize="18" FontWeight="Medium" Margin="0,2,0,0"/>
+                                </StackPanel>
+
+                                <StackPanel Margin="0,0,0,15">
+                                    <TextBlock Text="🗣️ Language" Foreground="#AAAAAA" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="lblLanguage" Text="..." Foreground="White" FontSize="18" FontWeight="Medium" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Button Content="🏠 BACK TO HOME" Click="Back_Click" Margin="0,30,0,0" Background="Transparent" 
+                    Foreground="White" FontSize="14" BorderBrush="White" BorderThickness="1" Width="220" Height="45">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="8"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+        </StackPanel>
+    </Grid>
+</Page>

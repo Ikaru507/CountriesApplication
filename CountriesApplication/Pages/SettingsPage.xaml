@@ -1,0 +1,171 @@
+﻿<Page x:Class="CountriesApplication.Pages.SettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="SettingsPage" FontFamily="/Fonts/#Lora">
+
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="\Pictures\SettingsPageBackround.jpg" 
+                        Stretch="UniformToFill"/>
+        </Grid.Background>
+
+        <Border Background="#CC000000"/>
+
+        <Border x:Name="MainPanel" Width="470" VerticalAlignment="Center" HorizontalAlignment="Center" 
+                Background="#22FFFFFF" CornerRadius="15" Padding="35" BorderBrush="#55FFFFFF" BorderThickness="1">
+            <StackPanel>
+                <TextBlock FontFamily="/Fonts/#Lora" Text="ACCOUNT DETAILS" FontSize="26" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock FontFamily="/Fonts/#Lora" Text="USERNAME" Foreground="#AAAAAA" FontSize="12" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="lblUsername" FontFamily="/Fonts/#Lora" Text="Loading..." Foreground="White" FontSize="18" Margin="0,5,0,0"/>
+                    </StackPanel>
+                    <Button Grid.Column="1" FontFamily="/Fonts/#Lora" Content="✏️ Edit" Click="EditUsername_Click" Width="80" Height="35" 
+                            Background="#3300D4FF" Foreground="#00D4FF" FontWeight="Bold" BorderBrush="#00D4FF" BorderThickness="1">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
+
+                <Separator Background="#33FFFFFF" Margin="0,0,0,20"/>
+
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock FontFamily="/Fonts/#Lora" Text="EMAIL ADDRESS" Foreground="#AAAAAA" FontSize="12" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="lblEmail" FontFamily="/Fonts/#Lora" Text="Loading..." Foreground="White" FontSize="18" Margin="0,5,0,0"/>
+                    </StackPanel>
+                    <Button Grid.Column="1" FontFamily="/Fonts/#Lora" Content="✏️ Edit" Click="EditEmail_Click" Width="80" Height="35" 
+                            Background="#3300D4FF" Foreground="#00D4FF" FontWeight="Bold" BorderBrush="#00D4FF" BorderThickness="1">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
+
+                <Separator Background="#33FFFFFF" Margin="0,0,0,20"/>
+
+                <Grid Margin="0,0,0,30">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock FontFamily="/Fonts/#Lora" Text="PASSWORD" Foreground="#AAAAAA" FontSize="12" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="lblPasswordDisplay" FontFamily="/Fonts/#Lora" Text="********" Foreground="White" FontSize="18" Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <Button x:Name="btnTogglePassword" Grid.Column="1" FontFamily="/Fonts/#Lora" Content="👁️ View" Click="TogglePassword_Click" Width="80" Height="35" Margin="0,0,10,0"
+                            Background="#3328A745" Foreground="#28A745" FontWeight="Bold" BorderBrush="#28A745" BorderThickness="1">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+
+                    <Button Grid.Column="2" FontFamily="/Fonts/#Lora" Content="✏️ Edit" Click="EditPassword_Click" Width="80" Height="35" 
+                            Background="#3300D4FF" Foreground="#00D4FF" FontWeight="Bold" BorderBrush="#00D4FF" BorderThickness="1">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
+
+                <Button FontFamily="/Fonts/#Lora" Content="BACK TO HOME" Click="Back_Click" Height="45" 
+                        Background="Transparent" Foreground="White" FontWeight="Bold" FontSize="14" BorderBrush="White" BorderThickness="1">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="8"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <Border x:Name="EditPanel" Width="400" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed"
+                Background="#33000000" CornerRadius="15" Padding="35" BorderBrush="#F39C12" BorderThickness="2">
+            <StackPanel>
+
+                <TextBlock x:Name="txtEditTitle" FontFamily="/Fonts/#Lora" Text="EDIT DETAIL" FontSize="22" Foreground="#F39C12" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,25"/>
+
+                <StackPanel x:Name="PanelNewTextValue">
+                    <TextBlock x:Name="lblNewValue" FontFamily="/Fonts/#Lora" Text="New Value" Foreground="#CCCCCC" FontSize="13" Margin="0,0,0,5" FontWeight="SemiBold"/>
+                    <TextBox x:Name="txtNewTextValue" FontFamily="/Fonts/#Lora" Height="40" FontSize="16" Padding="8,5" Margin="0,0,0,20" 
+                             Background="#44000000" Foreground="White" BorderBrush="#88FFFFFF" BorderThickness="1">
+                        <TextBox.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </TextBox.Resources>
+                    </TextBox>
+                </StackPanel>
+
+                <StackPanel x:Name="PanelNewPasswordValue" Visibility="Collapsed">
+                    <TextBlock FontFamily="/Fonts/#Lora" Text="New Password" Foreground="#CCCCCC" FontSize="13" Margin="0,0,0,5" FontWeight="SemiBold"/>
+                    <PasswordBox x:Name="txtNewPasswordValue" FontFamily="/Fonts/#Lora" Height="40" FontSize="16" Padding="8,5" Margin="0,0,0,20" 
+                                 Background="#44000000" Foreground="White" BorderBrush="#88FFFFFF" BorderThickness="1">
+                        <PasswordBox.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </PasswordBox.Resources>
+                    </PasswordBox>
+                </StackPanel>
+
+                <TextBlock x:Name="lblCurrentPassword" FontFamily="/Fonts/#Lora" Text="Verify Current Password" Foreground="#FF4B5A" FontSize="13" Margin="0,0,0,5" FontWeight="Bold"/>
+                <PasswordBox x:Name="txtCurrentPassword" FontFamily="/Fonts/#Lora" Height="40" FontSize="16" Padding="8,5" Margin="0,0,0,30" 
+                             Background="#44000000" Foreground="White" BorderBrush="#FF4B5A" BorderThickness="1">
+                    <PasswordBox.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="5"/>
+                        </Style>
+                    </PasswordBox.Resources>
+                </PasswordBox>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0" FontFamily="/Fonts/#Lora" Content="CANCEL" Click="CancelEdit_Click" Height="45" 
+                            Background="#444" Foreground="White" FontWeight="Bold" FontSize="14" BorderThickness="0">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="8"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+
+                    <Button x:Name="btnSaveEdit" Grid.Column="2" FontFamily="/Fonts/#Lora" Content="SAVE" Click="SaveEdit_Click" Height="45" 
+                            Background="#28A745" Foreground="White" FontWeight="Bold" FontSize="14" BorderThickness="0">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="8"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
+
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

@@ -1,0 +1,124 @@
+﻿<Page x:Class="CountriesApplication.Pages.MyListPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="MyListPage" FontFamily="/Fonts/#Lora">
+
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="\Pictures\MyListBackround.jpg" Stretch="UniformToFill"/>
+        </Grid.Background>
+
+        <Border Background="#99000000"/>
+
+        <Grid Margin="30">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" CornerRadius="20" Padding="20" Margin="0,0,20,0" Background="#88000000">
+                <StackPanel>
+                    <TextBlock FontFamily="/Fonts/#Lora" Text="MY TRAVELS" Foreground="#F39C12" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,10,0,5"/>
+                    <TextBlock FontFamily="/Fonts/#Lora" Text="Personal Dashboard" Foreground="White" FontSize="14" HorizontalAlignment="Center" Margin="0,0,0,40" Opacity="0.7"/>
+
+                    <Button x:Name="btnWhatToSee" FontFamily="/Fonts/#Lora" Content="WHAT WOULD YOU LIKE TO SEE? 🔽" Click="WhatToSee_Click" Height="50" Margin="0,0,0,10" 
+                            Background="#4400D4FF" Foreground="#00D4FF" FontWeight="Bold" FontSize="12" BorderBrush="#00D4FF" BorderThickness="1">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="10"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+
+                    <StackPanel x:Name="OptionsPanel" Visibility="Collapsed" Margin="0,0,0,30">
+                        <Button x:Name="btnViewVisited" FontFamily="/Fonts/#Lora" Content="🌍 VISITED COUNTRIES" Click="ViewVisited_Click" Height="45" Margin="0,5,0,10" 
+                                Background="#33FFFFFF" Foreground="White" FontWeight="Bold" FontSize="13" BorderBrush="White" BorderThickness="1">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="10"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                        <Button x:Name="btnViewTrips" FontFamily="/Fonts/#Lora" Content="✈️ MY TRIPS" Click="ViewTrips_Click" Height="45" 
+                                Background="#33F39C12" Foreground="#F39C12" FontWeight="Bold" FontSize="13" BorderBrush="#F39C12" BorderThickness="1">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="10"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </StackPanel>
+
+                    <!--תפקידו להפריד חזותית בין חלקים שונים בתוך תפריט או רשימה-->
+                    <Separator Background="#55FFFFFF" Margin="0,20,0,30"/>
+
+                    <Button FontFamily="/Fonts/#Lora" Content="🏠 BACK TO HOME" Click="BackToHome_Click" Height="45" Background="#444" Foreground="White" FontWeight="Bold" BorderThickness="0">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="10"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" CornerRadius="20" Background="#77000000" Padding="20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock x:Name="txtPageTitle" FontFamily="/Fonts/#Lora" Text="WELCOME TO YOUR DASHBOARD" Foreground="White" FontSize="24" FontWeight="Bold" Margin="5,0,0,5"/>
+                    <TextBlock x:Name="txtSubTitle" FontFamily="/Fonts/#Lora" Text="Select an option from the menu to start" Foreground="#AAAAAA" FontSize="14" Margin="5,0,0,15"/>
+
+                    <StackPanel x:Name="ActionButtonsPanel" Grid.Row="1" Orientation="Horizontal" Visibility="Collapsed" Margin="0,0,0,15">
+
+                        <Button x:Name="btnCompleteTrip" FontFamily="/Fonts/#Lora" Content="✅ MARK COMPLETED" Click="CompleteTrip_Click" Height="35" Width="170" Margin="0,0,10,0" Background="#33FFD700" Foreground="#FFD700" FontWeight="Bold" BorderBrush="#FFD700" BorderThickness="1" Visibility="Collapsed">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="8"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                        <Button FontFamily="/Fonts/#Lora" Content="✏️ EDIT SELECTED" Click="Edit_Click" Height="35" Width="150" Margin="0,0,10,0" Background="#3300D4FF" Foreground="#00D4FF" FontWeight="Bold" BorderBrush="#00D4FF" BorderThickness="1">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="8"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                        <Button x:Name="btnViewActivities" FontFamily="/Fonts/#Lora" Content="🔍 VIEW ACTIVITIES" Click="ViewActivities_Click" Height="35" Width="160" Background="#3328A745" Foreground="#28A745" FontWeight="Bold" BorderBrush="#28A745" BorderThickness="1">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="8"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </StackPanel>
+
+                    <!--מציג נתונים בתוך טבלה מסודרת עם שורות ועמודות, בדיוק כמו באקסל-->
+                    <DataGrid x:Name="dgMyList" Grid.Row="2" AutoGenerateColumns="True" AutoGeneratingColumn="dgMyList_AutoGeneratingColumn"
+                              FontFamily="/Fonts/#Lora" Background="Transparent" RowBackground="Transparent" AlternatingRowBackground="#11FFFFFF"
+                              Foreground="White" HeadersVisibility="Column" CanUserAddRows="False" SelectionMode="Single" FontSize="15" 
+                              BorderThickness="0" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#33FFFFFF">
+
+                        <!--זהו סגנון עיצוב שחל אך ורק על השורה הראשונה של הטבלה, זו שמכילה את שמות העמודות.-->
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="FontFamily" Value="/Fonts/#Lora"/>
+                                <Setter Property="Background" Value="#33FFFFFF"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Padding" Value="10"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>
